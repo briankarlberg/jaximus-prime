@@ -1,0 +1,10 @@
+stereoelectronics-infused molecular graphs  
+
+molecular ML representation  
+
+https://www.cmu.edu/mcs/news-events/2025/0605_machine-learning-quantum-chemical-insight.html  
+ 
+https://arxiv.org/pdf/2408.04520  
+
+notes: test w/ 2D model, swap-in 3D model  
+       plc_hld
