@@ -1,0 +1,33 @@
+# Governance guardrail: NEVER commit model weights, checkpoints, or restricted outputs
+weights/
+checkpoints/
+model_params/
+outputs/ap_novo/
+*.ckpt
+*.safetensors
+*.pt
+*.pth
+*.npz
+*.pkl
+*.h5
+*.onnx
+
+# Python / JAX environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# macOS / IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Cloud / Secrets
+.env
+*.pem
+*.key
+service-account*.json
