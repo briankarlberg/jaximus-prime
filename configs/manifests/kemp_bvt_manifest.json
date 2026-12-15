@@ -1,0 +1,56 @@
+{
+  "settings": {
+    "model_dir": "./models/apnovo_generator"
+  },
+  "defaults": {
+    "num_designs": 1,
+    "seed_start": 42,
+    "num_sampling_steps": 50
+  },
+  "designs": [
+    {
+      "name": "kemp_eliminase_bvt",
+      "output_prefix": "kemp_bvt",
+      "description": "Deterministic 4-stage Kemp eliminase Build Verification Test (apo monomer + 6NT complex)",
+      "input_file": "set1_tsa_top20_E_S_X_tsa-310.cif",
+      "motif_str": "A1,A2|10-100,{},2-80,{},10-100/B1",
+      "motif_atoms": "A1:OE2,OE1,CD,CG A2:OG,CB,CA",
+      "seq_length": "120-160",
+      "is_author_naming": false
+    }
+  ],
+  "resequence": {
+    "enabled": true,
+    "temperature": 0.1,
+    "num_sequences": 1,
+    "use_side_chain_context": false
+  },
+  "folding": {
+    "inputs": [
+      "resequenced"
+    ],
+    "seeds": [
+      230
+    ],
+    "states": [
+      {
+        "name": "monomer",
+        "ligands": [],
+        "covalent_bonds": []
+      },
+      {
+        "name": "complex",
+        "ligands": [
+          {
+            "id": "B",
+            "ccd_code": "6NT"
+          }
+        ],
+        "covalent_bonds": []
+      }
+    ]
+  },
+  "evaluation": {
+    "suite": "kemp_eliminase"
+  }
+}

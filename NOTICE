@@ -1,0 +1,31 @@
+jaximus-prime
+Copyright 2026 Brian J Karlberg
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Attribution Notices (Apache License 2.0 Section 4(d)):
+
+1. AlphaProtein Novo (AP Novo)
+   https://github.com/google-deepmind/alphaprotein-novo
+   Copyright 2026 Google LLC / DeepMind Technologies Limited
+   Source code licensed under the Apache License, Version 2.0.
+   Pretrained model parameters and generated outputs are governed separately by
+   WEIGHTS_TERMS_OF_USE.md, WEIGHTS_PROHIBITED_USE_POLICY.md, and
+   OUTPUT_TERMS_OF_USE.md and are NOT bundled or redistributed in this repository.
+
+2. AlphaFold 3
+   https://github.com/google-deepmind/alphafold3
+   Copyright 2024 DeepMind Technologies Limited
+   Source code licensed under the Apache License, Version 2.0.
+   Pretrained model parameters and outputs are governed separately by
+   AlphaFold 3 WEIGHTS_TERMS_OF_USE.md, WEIGHTS_PROHIBITED_USE_POLICY.md, and
+   OUTPUT_TERMS_OF_USE.md and are NOT bundled or redistributed in this repository.
+
+3. LigandMPNN
+   https://github.com/dauparas/LigandMPNN
+   Copyright 2023 Justas Dauparas / Baker Lab
+   Licensed under the MIT License.
+
+4. Worldwide Protein Data Bank (wwPDB) Test Fixtures
+   Core wwPDB structure files in tests/fixtures/ are dedicated to the public
+   domain under the CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
