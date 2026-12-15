@@ -1,48 +1,60 @@
 # Legal & License Adherence — `jaximus-prime`
 
-**Status:** Pre-installation governance gate completed (`2026-11-30`)  
-**Scope:** Non-commercial personal engineering portfolio demonstrating systems control-plane design for computational protein/enzyme design and scientific ML.
+**Status:** Governance baseline established (`2026-12-02`)  
+**Scope:** Non-commercial personal research software engineering (RSE) portfolio demonstrating systems control-plane design for computational protein/enzyme design and scientific ML.
 
-> *Note: This document records engineering compliance controls and a structured technical reading of upstream terms. It is not formal legal advice.*
-
----
-
-## 1. Upstream Sources Reviewed
-
-Prior to installing or requesting any AlphaProtein Novo assets, the following upstream terms were reviewed in full:
-
-- **Repository (Apache 2.0 Code):** [`google-deepmind/alphaprotein-novo`](https://github.com/google-deepmind/alphaprotein-novo)
-- **Model Parameters Terms of Use (Last Modified `2026-10-05`):** [`WEIGHTS_TERMS_OF_USE.md`](https://github.com/google-deepmind/alphaprotein-novo/blob/main/WEIGHTS_TERMS_OF_USE.md)
-- **Referenced companion policies:** `WEIGHTS_PROHIBITED_USE_POLICY.md` and `OUTPUT_TERMS_OF_USE.md` (incorporated by reference in the Terms of Use).
+> *Note: This document records engineering compliance controls, upstream license boundaries, and verifiable provenance for human review. It is not formal legal advice.*
 
 ---
 
-## 2. Separation of Assets (Code vs. Weights vs. Outputs)
+## 1. Party Definitions & Directory Naming Discipline
 
-| Asset Class | Governing License / Terms | Control-Plane Posture in `jaximus-prime` |
+In contract and open-source licensing law (Apache 2.0 §§1 and 4(d), the Google Individual Contributor License Agreement, and AP Novo WEIGHTS_TERMS_OF_USE.md Preamble and §2(3)):
+- **First Party:** `Brian J Karlberg` (author and maintainer of `jaximus-prime`, GitHub `briankarlberg`).
+- **Second Party:** Direct licensor / counterparty on an executed agreement (`Google LLC` under the Google Individual CLA and Apache 2.0 / Terms agreements).
+- **Third Party:** External entities outside a given First-to-Second-Party bilateral agreement (e.g., `dauparas/LigandMPNN` under the MIT License).
+
+Accordingly, `jaximus-prime` does **not** label Google/DeepMind or external repositories as `third_party/`. SHA-pinned local checkouts live in a git-ignored **`upstream/`** directory organized by engineering dependency role.
+
+---
+
+## 2. Individual & Employer Separation Posture
+
+- **Hardware & Account Isolation:** All `jaximus-prime` development runs exclusively on personal hardware (Apple Silicon) under personal GitHub/Google accounts, maintained with 100% separation from commercial employer systems, accounts, data, and working hours.
+- **Google Individual CLA (`GATE-01`):** Executed on `2026-12-02` under personal GitHub/Google identity strictly as an individual (`KIND_INDIVIDUAL`), never on behalf of a commercial employer.
+- **No Commercial Rights Conveyed:** Consistent with `WEIGHTS_PROHIBITED_USE_POLICY.md` §1.3, no commercial organization holds or acquires rights in any `jaximus-prime` artifact or upstream model asset.
+- **Clean-Room Authorship & Zero Upstream File Redistribution:** Although the author is currently employed by a commercial organization, all `jaximus-prime` development is conducted 100% independently off-hours on personal hardware with zero employer nexus, data, funding, or rights conveyed. While upstream Python source code in `google-deepmind/alphaprotein-novo` is licensed under Apache 2.0 without non-commercial restrictions, `jaximus-prime` adopts a strict **Zero Upstream File Redistribution** posture: local upstream checkouts remain git-ignored in `upstream/`, zero files from `alphaprotein-novo` (or `alphafold3` / `LigandMPNN`) are committed or pushed to `jaximus-prime`, and 100% of tracked Python code in `src/jaximus_prime/` consists of original clean-room wrappers, schemas, and data structures authored by Brian J Karlberg.
+
+---
+
+## 3. Asset, License & Eligibility Matrix
+
+| Asset / Component | Governing License / Terms | Eligibility & Control-Plane Posture in `jaximus-prime` |
 |---|---|---|
-| **AP Novo Generator Code** | Apache 2.0 | Permitted for inspection, wrapping, orchestration, and integration into custom JAX control-plane scripts. |
-| **AP Novo Model Parameters (Weights)** | `WEIGHTS_TERMS_OF_USE.md` + `WEIGHTS_PROHIBITED_USE_POLICY.md` | **Gated.** Strictly non-commercial research by/on behalf of eligible non-commercial organizations. **Never committed, mirrored, or redistributed** in this repository or public buckets. |
-| **AP Novo Output & Derived Output** (including LigandMPNN resequencing & visual representations) | `WEIGHTS_TERMS_OF_USE.md` + `OUTPUT_TERMS_OF_USE.md` | May only be generated under authorized access. Any shared/published Output or visualization must carry modification notices and link to `OUTPUT_TERMS_OF_USE.md`. |
-| **Third-Party Pipeline Tools** (LigandMPNN, AlphaFold 3) | Respective upstream licenses / terms | Treated as independent compliance boundaries; AlphaFold 3 weights carry separate non-commercial restrictions and are never bundled here. |
+| **`jaximus-prime` Control Plane** (`src/`, `tests/`, `scripts/`, `docs/`) | **Apache 2.0** (`LICENSE`, `NOTICE`) | Original work by Brian J Karlberg; includes Apache 2.0 Section 4(d) attributions in `NOTICE`. |
+| **`google-deepmind/alphaprotein-novo` Source & Inference Code** | **Apache 2.0** | Per upstream `README.md` (*Licensing & Disclaimer*), software (`*.py`, `pyproject.toml`) is **Apache 2.0** (inspected locally in git-ignored `upstream/` for weight-free clean-room schema/wrapper alignment; **never redistributed** in `jaximus-prime`), whereas pre-computed repository outputs (e.g., `examples/dehp_esterase_partial_diffusion/GDM_DEHP_0176.cif`) are governed by `OUTPUT_TERMS_OF_USE.md` (non-commercial organization restricted; **never copied or used**) and other non-code materials are **CC-BY 4.0** (not redistributed). Upstream contributions follow [`CONTRIBUTING.md`](https://github.com/google-deepmind/alphaprotein-novo/blob/main/CONTRIBUTING.md). |
+| **`google-deepmind/alphafold3` Source & Inference Code (`build_data`)** | **Apache 2.0** | **DEFERRED (Post-Milestone 1).** Software is Apache 2.0 while weights and outputs carry separate non-commercial organization terms; active AF3 integration is omitted from Milestone 1 and deferred for future weight-free local inspection under the same `.gitignore` boundary. |
+| **AP Novo Model Parameters** (`generator.bin.zst`, `547 MB`) | [`WEIGHTS_TERMS_OF_USE.md`](https://github.com/google-deepmind/alphaprotein-novo/blob/main/WEIGHTS_TERMS_OF_USE.md) (`2026-10-05`) & [`WEIGHTS_PROHIBITED_USE_POLICY.md`](https://github.com/google-deepmind/alphaprotein-novo/blob/main/WEIGHTS_PROHIBITED_USE_POLICY.md) | **BLOCKED (`GATE-02`).** Restricted strictly to non-commercial use by, or on behalf of, eligible **non-commercial organizations** (`WEIGHTS_PROHIBITED_USE_POLICY.md` Part 1 §§1.1–1.3; Part 2 §4 express authorization by Google). Unaccepted and never downloaded while `GATE-02` is held; never committed or redistributed. |
+| **AlphaFold 3 / AF3-LA Model Parameters** (`af3_leaving_atom.bin.zst`, `1.02 GB`) | [`alphafold3/WEIGHTS_TERMS_OF_USE.md`](https://github.com/google-deepmind/alphafold3/blob/main/WEIGHTS_TERMS_OF_USE.md) (`2024-11-09`) & [`WEIGHTS_PROHIBITED_USE_POLICY.md`](https://github.com/google-deepmind/alphafold3/blob/main/WEIGHTS_PROHIBITED_USE_POLICY.md) | **BLOCKED (`GATE-02`).** Near-identical non-commercial organization boilerplate (Google LLC & Isomorphic Labs); governs AF3-LA weights used for covalent intermediates. Unaccepted and never downloaded while `GATE-02` is held; never committed or redistributed. |
+| **AP Novo & AF3 Outputs** (`01_generation`–`03_folded` `.cif` / visual representations) | [`AP Novo OUTPUT_TERMS_OF_USE.md`](https://github.com/google-deepmind/alphaprotein-novo/blob/main/OUTPUT_TERMS_OF_USE.md) & [`AF3 OUTPUT_TERMS_OF_USE.md`](https://github.com/google-deepmind/alphafold3/blob/main/OUTPUT_TERMS_OF_USE.md) | Restricted to authorized non-commercial use; never used to train/fine-tune/distill competing *de novo* protein/enzyme or structure-prediction models; requires conspicuous notice + citation if distributed. |
+| **`dauparas/LigandMPNN` Code & Weights** (`ligandmpnn_v_32_030_25.pt`) | **MIT License** | Permitted for individual research and control-plane benchmarking; weights kept in git-ignored `upstream/ligandmpnn/model_params/`. Cite Dauparas et al. (2022, 2023). |
+| **wwPDB Core Archive Structures** (`tests/fixtures/*.cif`) | **CC0 1.0 Universal** | Public domain dedication; safe to commit as test fixtures and bundle in any future public demo. |
+| **AlphaEvolve & Stereoelectronics Graphs** *(Secondary Priority)* | Upstream project/paper terms | Legalities and citation requirements tracked in `literature/references.md` prior to code integration. |
 
 ---
 
-## 3. Key Obligations & Control-Plane Guardrails
+## 4. Recorded Manual Checkpoints & Human-in-the-Loop Gates
 
-1. **Eligibility Gate (Pre-Download Check):**
-   - `WEIGHTS_TERMS_OF_USE.md` restricts Model Parameters and Output to *non-commercial use by, or on behalf of, non-commercial organizations* (universities, non-profit research institutes, educational, journalism, and government bodies) and requires authorization to enter the terms on behalf of an organization.
-   - **Action:** Because `jaximus-prime` is a personal non-commercial project on a public GitHub repository, **no AP Novo weights will be downloaded or executed** unless/until eligibility is confirmed or an authorized non-commercial affiliation applies. Until then, all control-plane work operates strictly against the **Apache 2.0** source code, synthetic/mock fixtures, and independently licensed open components.
-2. **Zero Weight Redistribution:**
-   - `.gitignore` explicitly blocks model weights, checkpoints, and parameter directories (`weights/`, `checkpoints/`, `model_params/`, `*.ckpt`, `*.safetensors`, `*.pt`, `*.pth`, `*.npz`, `*.pkl`).
-   - GCE compute instances (when provisioned) must store any authorized weights in private, access-controlled storage—never in public GCS buckets or container images pushed to public registries.
-3. **No Competing Model Training / Distillation:**
-   - AP Novo Output (and Derived Output) must **never** be used to train, fine-tune, or distill ML models for *de novo* protein/enzyme design, biomolecular structure generation, or protein sequence design similar to AP Novo Generator.
-   - Any stereoelectronics-infused molecular graph models or AlphaEvolve loops in this repo must be trained/evaluated strictly on independent public datasets or synthetic benchmarks, not on AP Novo Outputs.
-4. **Biosafety, Clinical & Wet-Lab Boundary:**
-   - This project is **100% computational (*in silico*)**. No wet-lab synthesis, expression, or biocatalysis is performed.
-   - Assets are never used for clinical, diagnostic, or human therapeutic purposes, nor for any restricted domain under `WEIGHTS_PROHIBITED_USE_POLICY.md`.
-5. **Attribution & Output Notice:**
-   - Any public demonstration, benchmark, or visualization referencing AP Novo will cite the foundational paper (*Wu, Z. et al., "Designing enzymes for new-to-nature chemistry and non-natural substrates with AlphaProtein Novo"*) and attach required notices if any authorized Output is displayed.
-6. **Terms Change Monitoring:**
-   - Upstream terms may be updated by Google DeepMind (14 days' notice generally; immediate for legal/biosecurity updates). Re-check `WEIGHTS_TERMS_OF_USE.md` before any pipeline version bump.
+1. **`GATE-01 [COMPLETED 2026-12-02]` — Google Individual CLA & Employer Separation:**
+   - Signed Google Individual CLA under personal GitHub/Google identity; confirmed 100% personal hardware, cloud account, and off-hours separation from commercial employment.
+2. **`GATE-02 [BLOCKED INDEFINITELY — NON-COMMERCIAL ORG GATE]` — Pre-Weight Eligibility Gate:**
+   - Under `WEIGHTS_TERMS_OF_USE.md` (*Key Things to Know* and Preamble organizational authority confirmation) and `WEIGHTS_PROHIBITED_USE_POLICY.md` (Part 1 §§1.1–1.2 and Part 2 §4), Model Parameters and Output are restricted strictly to non-commercial use by, or on behalf of, eligible non-commercial organizations (universities, non-profit organizations and research institutes, educational, journalism, and government bodies). Because the maintainer currently has no active non-commercial organizational affiliation (and is employed in a separate capacity by a commercial organization, even though `jaximus-prime` is 100% independent personal portfolio work), the organizational authority representation cannot be made and no weights or restricted outputs are requested, accepted, downloaded, or executed.
+   - `jaximus-prime` intentionally omits weight-download scripts while `GATE-02` is held. Downloading `./models/apnovo_generator/generator.bin.zst` and `./models/af3_la/af3_leaving_atom.bin.zst` is blocked indefinitely unless/until work is conducted under an eligible non-commercial organizational affiliation (university, non-profit research institute, or government body) or written permission from Google.
+   - All public repository unit and governance tests (`pytest`) run **100% weight-free** using Apache 2.0 schemas, CC0 wwPDB fixtures, and synthetic evaluation payloads.
+3. **`GATE-03 [ACTIVE WORKFLOW]` — Portfolio & Upstream PR Discipline:**
+   - Every PR on `jaximus-prime` follows the repo-root [`CONTRIBUTING.md`](../CONTRIBUTING.md) and [`.github/pull_request_template.md`](../.github/pull_request_template.md) (separate from upstream [`google-deepmind/alphaprotein-novo/CONTRIBUTING.md`](https://github.com/google-deepmind/alphaprotein-novo/blob/main/CONTRIBUTING.md), which governs any future patch PR submitted upstream).
+   - Required controls: scoped feature branches, automated CI checks (`.github/workflows/ci.yml`), manual human code review, manual test verification, and a **4-part AI-Assisted Development Disclosure** in the PR description: (1) AI tools/models used, (2) scope of AI-drafted or refactored changes, (3) manual human review attestation, and (4) non-hallucinated test/CI verification evidence.
+   - *Optional Cross-AI Review:* For governance, compliance, or core control-plane changes, an independent review by a second, distinct AI model or unprimed review session is recommended to catch confirmation bias or policy contradictions. Cross-AI review never replaces mandatory human review, and git-ignored proprietary documents must never be pasted into external AI tools.
+4. **Hard Technical & Biosecurity Guardrails:**
+   - Zero weights, checkpoints, or restricted outputs committed to Git (`.gitignore` + `tests/test_governance_guards.py`).
+   - 100% *in silico* computational scope; no wet-lab synthesis, clinical/diagnostic claims, or competing model training/distillation on restricted Outputs. Upstream weight terms remain unaccepted while `GATE-02` is held.

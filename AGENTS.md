@@ -3,24 +3,23 @@
 Control-plane engineering instructions for AI coding agents working in `jaximus-prime`.
 
 ## Project Scope
-- **Domain:** Systems control-plane engineering combining **AlphaProtein Novo (AP Novo)**, custom **JAX wrappers & scripts**, **AlphaEvolve**, **stereoelectronics-infused molecular graphs**, **Google Neuroglancer** / **neuroengineering applications of enzyme design**, and a **visionOS** visualization app.
-- **Compute Tiers:** Develop and test lightweight control-plane logic locally on an **M4 MacBook Air**; design heavy inference, graph, and search workloads for clean offload to **Google Compute Engine (GCE)**.
+- **Core Stack (Milestone 1):** Tight **control-plane data layer** (`src/jaximus_prime/`), `pytest` suite (`tests/`), and reproducible dual-environment scripts (`scripts/`) orchestrating **AlphaProtein Novo (AP Novo)**, **AlphaFold 3 (`AF3-LA`)**, **JAX (`0.10.2`)**, **Flax NNX (`flax.nnx`)**, **Tokamax (`0.0.12`)**, and optional **LigandMPNN** across local **Apple Silicon** (`jax-mps` / CPU) and **Google Compute Engine (GCE)** (CUDA 12).
+- **Framework Rule:** `dm-haiku` is deprecated/maintenance-only (retained internally by upstream AP Novo / AF3). Write all new neural or molecular-graph modules in `jaximus-prime` using **Flax NNX (`flax.nnx`)**.
+- **Data-Structure & Optimization Roadmap:** Stereoelectronics-infused molecular graphs (`arXiv:2408.04520`) in Flax NNX and a weight-free **AlphaEvolve** optimization harness/client over CC0 1.0 wwPDB structures (exploratory spatial/volumetric threads live solely in [literature/references.md](./literature/references.md)). Do not scaffold post-M1 directories prematurely unless requested.
 
-## Governance & Legal Guardrails
-- This is a non-commercial personal project; all AP Novo integration strictly adheres to upstream code/weight boundaries documented in [governance/legal-adherence.md](./governance/legal-adherence.md) (must be respected prior to any AP Novo install or weight download).
-- **Never** commit model weights, checkpoints, credentials, or restricted AP Novo Outputs to this repository (enforced via `.gitignore`).
-- **Never** design pipelines that train, fine-tune, or distill competing generative protein/enzyme models on AP Novo Outputs.
+## Governance, Terminology & Legal Guardrails
+- **Governance Prerequisite:** Autonomous agents must obey [governance/legal-adherence.md](./governance/legal-adherence.md) (`GATE-02`, `.gitignore` weight exclusions, and zero-weight CI constraints) before modifying `scripts/` or `pyproject.toml`.
+- **Party & Directory Naming:** Never use `third_party/` for Google/DeepMind or external upstream clones; store SHA-pinned checkouts in git-ignored `upstream/`.
+- **Manual Gate `GATE-02`:** Downloading AP Novo or AF3-LA weights is blocked indefinitely unless/until work is conducted under an eligible non-commercial organizational affiliation (university, non-profit research institute, or government body) or written permission from Google; `jaximus-prime` intentionally omits weight-download scripts. Keep all repo CI/unit tests 100% weight-free using Apache 2.0 code, CC0 1.0 wwPDB fixtures, and synthetic payloads.
+- **Zero Restricted Commits:** Never commit model weights, checkpoints, `.bin.zst` archives, restricted AP Novo Outputs, or `upstream/` clones (enforced by `.gitignore` and `tests/test_governance_guards.py`). Instead, cite canonical URLs in Markdown.
+- **License Headers & PRs:** Include the Apache 2.0 header (`Copyright 2026 Brian J Karlberg`) on new `.py` and `.sh` files, follow `jaximus-prime`'s repo-root [CONTRIBUTING.md](./CONTRIBUTING.md) (4-part AI-assisted code/doc disclosure in PRs; upstream patches follow `google-deepmind/alphaprotein-novo/CONTRIBUTING.md`), and use formal terminology e.g. **Build Verification Test (BVT)**.
 
 ## Size & Maintenance Budget
-- Keep this file **under 2–8 KB** (40–150 lines; hard tool-chain caps are ~32 KiB, but adherence degrades well before that).
-- Put detailed specs, legal matrices, and literature notes in linked files or subdirectory `AGENTS.md` files.
+- Keep this file **strictly within 2–8 KB** (40–150 lines; hard tool-chain caps are ~32 KiB).
+- Store detailed architecture, target states, legal matrices, and errata in `docs/`, `governance/`, and `literature/`.
 
 ## Navigation & State Files
-- **Repository map:** [index.md](./index.md) — update when adding or reorganizing directories or modules.
-- **Change & session log:** [log.md](./log.md) — append dated entries for milestones, architectural decisions, and structural changes.
-- **Literature & policy:** [literature/references.md](./literature/references.md).
-
-## Repository Conventions
-- **Canonical repo:** `briankarlberg/jaximus-prime` at `/Users/briankarlberg/src/jaximus-prime`.
-- **Git workflow:** Keep commits small, scoped, and descriptive; never rewrite published `main` history without explicit approval.
-- **Engineering style:** Favor explicit schemas, clean 2D/3D model swap-in interfaces, reproducible configs, and strict separation between local dev mocks and GCE execution targets.
+- **Index & Log:** [index.md](./index.md) and [log.md](./log.md) — update whenever files or milestones change.
+- **Governance:** [governance/legal-adherence.md](./governance/legal-adherence.md).
+- **Architecture:** [docs/control-plane-architecture.md](./docs/control-plane-architecture.md).
+- **Literature:** [literature/references.md](./literature/references.md).
